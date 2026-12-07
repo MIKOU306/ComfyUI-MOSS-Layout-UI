@@ -38,6 +38,11 @@ git clone https://github.com/MIKOU306/ComfyUI-MOSS-Layout-UI.git comfyui-moss-la
 
 **要求**：ComfyUI 提供新版节点 API（`comfy_api.latest`）。开发与验证环境 = ComfyUI 0.41.0 / 前端 1.55.18 / Python 3.12。
 
+### 1.4.0 模板库改存到 ComfyUI 用户目录
+
+- 自定义模板改为持久化到 ComfyUI 用户目录（默认 `user/default/moss-layout-ui/templates.json`，多用户模式按当前用户隔离，遵循 `--user-directory`），以带缩进的 UTF-8 JSON 原子写入：换端口、换浏览器、开无痕窗口都不丢，直接放进 Git 就能做版本管理。
+- 旧版存在浏览器 `localStorage` 的自定义模板会在升级后自动合并迁移到用户目录，不丢数据；更新后记得**重启 ComfyUI 并按 Ctrl+F5**。
+
 ### 1.3.1 直接导入官方布局提示词
 
 - 粘贴官方指南里那种模型用的布局提示词（`abs_centralized` + `yxyx`）就能导入：它不带宽高，按当前画布尺寸反算百分比，`summary` 与元素的 `tags / palette`、文字内容一并还原。注意它若原本是为别的画布尺寸生成的，坐标会被重新解释。
@@ -162,6 +167,8 @@ Version 1.0.1 isolates separate canvas chains, includes background descriptions 
 Version 1.1.0 adds Shift multi-selection, marquee selection, grouping (Ctrl+G / Ctrl+Shift+G), position locks, optional snapping, alignment, distribution and arrow-key nudging. Groups and locks persist in workflows and are excluded from the compiled model prompt. Use the canvas undo/redo buttons for canvas edits. See [editing controls](docs/canvas-editing.md) and [validation](docs/validation-1.1.0.md). This version is a local preview.
 
 Version 1.2.0 adds four built-in layouts, browser-local custom templates with JSON import/export, text previews, typography descriptions, wrapping and capacity checks. Workflow diagnostics highlight disconnected/mixed canvases, dimension mismatches and duplicate installations. Empty text boxes remain editable but are skipped in the model prompt. Typography is stored as optional editor metadata and compiled into ordinary captions. See [usage](docs/templates-text.md) and [audit](docs/audit-1.2.0.md).
+
+Version 1.4.0 moves custom layout templates from browser `localStorage` to ComfyUI's user directory (`user/<user>/moss-layout-ui/templates.json`) using formatted UTF-8 JSON with atomic writes, so templates survive port/browser/incognito changes and can be version-controlled with Git. Existing browser templates are migrated automatically on first load. Restart ComfyUI and hard-reload the browser after updating.
 
 ---
 

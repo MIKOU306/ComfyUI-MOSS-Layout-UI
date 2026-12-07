@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 · 2026-12-08
+
+- 自定义布局模板库改为保存在 ComfyUI 用户目录（`user/<user>/moss-layout-ui/templates.json`，单用户默认 `user/default/moss-layout-ui/templates.json`），采用带缩进的 UTF-8 JSON 与原子写入，换端口、换浏览器、开无痕窗口不会丢失，可直接纳入 Git 版本管理（[#1](https://github.com/MIKOU306/ComfyUI-MOSS-Layout-UI/issues/1)）。
+- 兼容多用户模式（`--multi-user` / `Comfy-User`）及 `--user-directory` 自定义路径；展开模板库或切回页面时自动与磁盘文件同步。
+- 升级后自动将此前保存在浏览器 `localStorage` 中的自定义模板合并迁移至 ComfyUI 用户目录，确认写入成功后再清理旧缓存；若后端接口不可用（例如更新后尚未重启 ComfyUI），自动降级到浏览器存储并给出提示。损坏的模板文件不会被静默覆盖。
+
+**更新后请重启 ComfyUI，再在浏览器按 Ctrl+F5。本次包含 Python 后端接口新增，仅刷新页面不够。**
+
 ## 1.3.1 · 2026-10-23
 
 - 可以直接导入官方指南里那种**模型用布局提示词**（`bbox_coord_space:"abs_centralized"` + `bbox_format:"yxyx"`）：它不带宽高，按当前画布尺寸反算成百分比；`summary.caption / meta / canvas / palette` 与元素的 `tags / palette`、文字内容一并还原。

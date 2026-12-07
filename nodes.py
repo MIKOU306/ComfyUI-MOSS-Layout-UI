@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from comfy_api.latest import ComfyExtension, io
 
-from . import layout_schema
+from . import layout_schema, template_store
 
 CATEGORY = "MOSS Layout"
 STATE_TOOLTIP = "Layout JSON written by the node UI and saved with the workflow."
@@ -129,9 +129,13 @@ class MOSSLayoutStandardPrompt(io.ComfyNode):
 
 
 class MOSSLayoutExtension(ComfyExtension):
+    async def on_load(self):
+        template_store.register_routes()
+
     async def get_node_list(self):
         return [MOSSLayoutCanvas, MOSSLayoutElements, MOSSLayoutStandardPrompt]
 
 
 async def comfy_entrypoint():
+    template_store.register_routes()
     return MOSSLayoutExtension()
